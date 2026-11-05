@@ -1,0 +1,17 @@
+minikube steps
+1. minikube start
+2. minikube status
+3. ssh minikube
+3.1 ssh -i ~/.minikube/machines/minikube/id_rsa docker@minikube ip
+4. to list docker containers
+4.1 docker ps
+list of containers displayed
+5.exit
+6. kubectl get nodes
+7. kubectl get pods
+7.1 No resources found in default namespace.
+8. kubectl get namespace
+9.kubectl get pods --namespace=kubesystem
+
+
+ssh-keygen -R

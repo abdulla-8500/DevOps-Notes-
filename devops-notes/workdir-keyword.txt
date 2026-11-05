@@ -1,0 +1,11 @@
+FROM ubuntu:latest
+
+# Create and set the working directory inside the container
+WORKDIR /app
+
+# Copy files into the working directory
+COPY . /app
+
+# Run a command inside /app
+CMD ["bash"]
+

@@ -1,0 +1,7 @@
+Install Ansible:
+
+The amazon-linux-extras command allows you to install
+additional software packages curated for Amazon Linux. Use it to install the ansible2 package:
+
+
+sudo amazon-linux-extras install ansible2 -y

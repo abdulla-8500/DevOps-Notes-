@@ -1,0 +1,17 @@
+microservices:
+ - app: user-authentication
+   port: 9000
+   vesrion: 1.7
+   deployed: off
+ - app: shopping-cart
+   port: 9001
+   version: 
+    - 1.9
+    - 2.0
+    - 2.1
+   version: [1.9,2.0,2.1]
+
+microservices:
+ - user-authentication
+ - shopping-cart
+ 

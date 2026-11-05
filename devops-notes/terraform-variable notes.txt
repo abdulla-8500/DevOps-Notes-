@@ -1,0 +1,25 @@
+## Bing
+Certainly! In Terraform, you can set variable values in a few different ways. Let's explore how to do this specifically for AWS.
+- Using terraform.tfvars File:
+    - Create a file named terraform.tfvars in the main folder of your Terraform project.
+    - Inside this file, list your variables along with their corresponding values. For example:
+
+instance_type = "t2.micro"
+ami_id = "ami-0d26eb3972b7f8c96"
+
+    - When you run terraform apply or terraform plan, Terraform will automatically pick up these values from the terraform.tfvars file.
+- Command Line Arguments:
+    - You can set variable values directly using the -var flag when running Terraform commands. For instance:
+
+terraform apply -var="instance_type=t2.micro" -var="ami_id=ami-0d26eb3972b7f8c96"
+
+    - This approach allows you to override specific variables without modifying the configuration files.
+- Environment Variables:
+    - Set environment variables with the TF_VAR_ prefix followed by the variable name. For example:
+
+export TF_VAR_instance_type="t2.micro"
+export TF_VAR_ami_id="ami-0d26eb3972b7f8c96"
+
+    - Terraform will recognize these environment variables as input variables.
+Remember that Terraform loads variables in a specific order, with later sources taking precedence over earlier ones. Choose the method that best suits your workflow and project requirements! 🌟
+For more details, check out the official Terraform documentation on managing variables ..

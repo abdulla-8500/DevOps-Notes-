@@ -1,0 +1,52 @@
+#Introduction to YAML
+#.yaml .yml 
+
+person:
+  name: &name Chetan #container_name
+  age: 28 # container_id
+  fav_num: 1e+10 
+  male: yes #deployed
+  flaws: null
+  hobbies:
+   - hiking
+   - movies
+   - riding bike
+
+  movies: ["Avtaar","Ironman"]
+  
+  friends: 
+   - name: "Nilesh"
+     age: 29
+   - name: "Prashanth"
+     age: 35
+
+  adress: >
+   Lorem Ipsum is simply dummy text of the printing and typesetting industry. 
+   Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,
+
+  decription: |
+   elblog   
+   Lorem Ipsum is simply dummy text of the printing and typesetting industry. 
+   Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,
+
+  signature: |
+   Chetan
+   Infoage co 
+   email - cswanjari@gmail.com
+
+   id: *name #Chetan
+
+   base: &base
+    value: value1
+
+   foo:
+    << : *base
+
+
+
+
+ 
+    
+  
+ 
+

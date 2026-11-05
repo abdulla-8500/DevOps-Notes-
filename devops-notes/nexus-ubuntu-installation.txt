@@ -1,0 +1,35 @@
+nexus installation on ubuntu 22.04
+step1:- sudo apt update
+step2:- sudo apt upgrade -y
+step3:- sudo apt install openjdk-17-jdk -y
+step4:- java --version
+step5:- sudo useradd -r -m -U -d /opt/nexus -s /bin/false nexus
+step6:- wget https://download.sonatype.com/nexus/3/latest-unix.tar.gz
+step7:- tar -xzvf latest-unix.tar.gz
+step8:- sudo mv nexus-3* /opt/nexus/
+step9:- sudo chown -R nexus:nexus /opt/nexus
+step10:- sudo nano /opt/nexus/nexus-3.73.0-12/etc/nexus.properties
+step11:- sudo ln -s /opt/nexus/nexus-3.73.0-12/bin/nexus /usr/bin/nexus
+step12:- sudo -u nexus /opt/nexus/nexus-3.73.0-12/bin/nexus start
+step13:- sudo nano /etc/systemd/system/nexus.service
+step14:- Add the following content:
+[Unit]
+Description=Nexus Repository Manager
+After=network.target
+
+[Service]
+Type=simple
+User=nexus
+ExecStart=/opt/nexus/nexus-3.x.x-xx/bin/nexus start
+ExecStop=/opt/nexus/nexus-3.x.x-xx/bin/nexus stop
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+step15:- Reload systemd and enable Nexus:
+sudo systemctl daemon-reload
+sudo systemctl enable nexus
+sudo systemctl start nexus
+
+
+

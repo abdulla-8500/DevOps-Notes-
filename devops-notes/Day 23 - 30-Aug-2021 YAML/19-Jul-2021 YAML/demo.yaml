@@ -1,0 +1,34 @@
+apiversion: v1
+kind: Pod
+
+metadata:
+ name: ngnix
+ labels:
+  app: ngnix
+
+spec:
+ containers: 
+ - name : ngnix-container
+   image: nginx
+   ports: 
+   - containerPort: 80
+   volumeMounts:
+   - name: nginx-vol
+     mountPath: /usr/nginx/html  
+
+ - name: sidecar-container
+   image: curlimages/curl 
+   command: ["/bin/sh"]
+   args: ["-c","echo Hello from the sidecar container; sleep 300"]
+
+---
+
+multiline string: |
+ this is multiline string 
+ and this is next line
+ next line
+
+multiline string: >
+ this is multiline string 
+ and this is next line
+ next line

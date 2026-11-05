@@ -1,0 +1,128 @@
+Parameters:
+  VpcCIDR:
+    Description: Please enter the IP range (CIDR notation) for this VPC
+    Type: String
+    Default: 10.192.0.0/16
+  
+  Subnet1CIDR:
+    Description: Please enter the IP range (CIDR notation) for this Subnet1
+    Type: String
+    
+  Subnet2CIDR:
+    Description: Please enter the IP range (CIDR notation) for this Subnet2
+    Type: String
+
+  Subnet1AZ:
+    Description: Please enter the AvailabilityZoneCode for this Subnet1
+    Type: String
+    
+  Subnet2AZ:
+    Description: Please enter the AvailabilityZoneCode for this Subnet1
+    Type: String
+
+
+Resources:
+  NewInfravpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: !Ref VpcCIDR
+      InstanceTenancy: default
+      Tags:
+        -  Key: Name
+           Value: NewInfravpc
+           
+  NewInfrasubnet1:
+    Type: AWS::EC2::Subnet
+    Properties:
+      CidrBlock: !Ref Subnet1CIDR
+      AvailabilityZone: !Ref Subnet1AZ
+      VpcId:
+       Ref: NewInfravpc
+      Tags:
+      -  Key: Name
+         Value: NewInfrasubnet1
+    
+    
+  NewInfrasubnet2:
+    Type: AWS::EC2::Subnet
+    Properties:
+      CidrBlock: !Ref Subnet2CIDR
+      AvailabilityZone: !Ref Subnet2AZ
+      VpcId:
+        Ref: NewInfravpc
+      Tags:
+        - Key: Name
+          Value: NewInfrasubnet2
+          
+       
+  NewInfrag:
+    Type:  AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+      - Key: Name
+        Value: NewInfraInterwayGateway
+        
+        
+  NewInfrart:    
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId:
+        Ref: NewInfravpc
+      Tags:
+      - Key: Name
+        Value: NewInfraRouteTable
+        
+        
+  Subnet1RouteTableAssociation:  
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: 
+      RouteTableId:
+        Ref: NewInfrart 
+      SubnetId: 
+        Ref: NewInfrasubnet1  
+           
+           
+  Subnet2RouteTableAssociation:  
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: 
+      RouteTableId:
+        Ref: NewInfrart
+      SubnetId: 
+        Ref: NewInfrasubnet2
+        
+        
+        
+  VPCGWAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties: 
+      InternetGatewayId:
+        Ref: NewInfrag
+      VpcId:
+        Ref: NewInfravpc
+ 
+ 
+  CreateRT:
+    Type: AWS::EC2::Route
+    Properties: 
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: 
+        Ref: NewInfrag
+      RouteTableId: 
+        Ref: NewInfrart
+        
+Outputs:
+  VPC:
+    Description: A reference to the created VPC
+    Value: !Ref NewInfravpc
+  
+  Subnet:
+    Description: A reference to the created Subnets
+    Value: !Join [ ",", [ !Ref NewInfrasubnet1, !Ref NewInfrasubnet2 ]]
+    
+  InternetGateway:
+    Description: A reference to the created IGW
+    Value: !Ref NewInfrag
+  
+  RouteTable:
+    Description: A reference to the created RT
+    Value: !Ref NewInfrart
